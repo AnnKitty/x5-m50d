@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--REFRESH-->
+<title>X5 M50d F15 — объявления</title>
+<meta name="claude:search" content="Список объявлений о продаже BMW X5 M50d F15 2016–2018 года с площадок по Европе. Карточки с фото, ценой в евро, годом, пробегом и страной, фильтры по стране, цене и пробегу, отметки новых объявлений и снижения цены. Внизу таблица площадок со статусом последней проверки.">
+<style>
+  :root {
+    --bg: #f4f3ef; --panel: #ffffff; --ink: #1b1d21; --muted: #6b6f78; --line: #e2e0d9;
+    --accent: #1c69d4; --accent-ink: #ffffff; --new: #0f8a5f; --drop: #c2410c; --warn: #b45309; --bad: #b91c1c;
+    --chip: #ecebe6; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 16px rgba(0,0,0,.04);
+  }
+  :root[data-theme="dark"] {
+      --bg: #121315; --panel: #1b1d20; --ink: #ecedee; --muted: #9a9ea6; --line: #2c2f34;
+      --accent: #5b9bff; --accent-ink: #0b1220; --new: #34d399; --drop: #fb923c; --warn: #fbbf24; --bad: #f87171;
+      --chip: #25282c; --shadow: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121315; --panel: #1b1d20; --ink: #ecedee; --muted: #9a9ea6; --line: #2c2f34;
+      --accent: #5b9bff; --accent-ink: #0b1220; --new: #34d399; --drop: #fb923c; --warn: #fbbf24; --bad: #f87171;
+      --chip: #25282c; --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  h1 { font-size: 24px; margin: 0; letter-spacing: -.01em; }
+  h1 .m { display: inline-block; width: 6px; height: 22px; margin-right: 10px; vertical-align: -3px;
+          background: linear-gradient(#0066b1 0 33%, #1c2b7f 33% 66%, #e22718 66%); border-radius: 2px; }
+  .sub { color: var(--muted); margin-top: 4px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; box-shadow: var(--shadow); }
+  .stat b { font-size: 20px; display: block; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .stat.new b { color: var(--new); } .stat.drop b { color: var(--drop); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--panel); border: 1px solid var(--line);
+             border-radius: 12px; padding: 10px; margin-bottom: 16px; position: sticky; top: 8px; z-index: 5; box-shadow: var(--shadow); }
+  .toolbar input[type=search], .toolbar select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+             border-radius: 8px; padding: 7px 10px; min-width: 0; }
+  .toolbar input[type=search] { flex: 1 1 200px; }
+  .toolbar label { display: flex; align-items: center; gap: 6px; color: var(--muted); white-space: nowrap; }
+  .count { margin-left: auto; color: var(--muted); white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+          box-shadow: var(--shadow); transition: transform .12s ease; }
+  .card:hover { transform: translateY(-2px); }
+  .card.gone { opacity: .5; }
+  .ph { position: relative; aspect-ratio: 4 / 3; background: var(--chip); display: block; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph .noimg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; }
+  /* на постоянной ссылке фото с чужих сайтов не загружаются — вместо пустой рамки узкая полоска с отметками */
+  .nophoto .ph { aspect-ratio: auto; min-height: 30px; }
+  .nophoto .ph img, .nophoto .ph .noimg { display: none; }
+  .badges { position: absolute; top: 8px; left: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge { font-size: 11px; font-weight: 700; letter-spacing: .03em; padding: 3px 7px; border-radius: 6px; background: rgba(0,0,0,.65); color: #fff; }
+  .badge.new { background: var(--new); color: #fff; } .badge.drop { background: var(--drop); color: #fff; }
+  .badge.gone { background: #555; } .badge.dup { background: #6d28d9; }
+  .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .title { font-weight: 600; text-decoration: none; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .title:hover { color: var(--accent); }
+  .price { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .price s { color: var(--muted); font-weight: 400; font-size: 14px; margin-right: 6px; }
+  .price small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .orig { font-size: 12px; color: var(--muted); margin-top: -4px; font-variant-numeric: tabular-nums; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--muted); font-size: 13px; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .foot { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
+  .empty { text-align: center; color: var(--muted); padding: 60px 16px; background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; }
+  section { margin-top: 28px; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  summary { cursor: pointer; padding: 14px 16px; font-weight: 600; font-size: 16px; }
+  .inner { padding: 0 16px 16px; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .tbl th, .tbl td { text-align: left; padding: 7px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+  .tbl th { color: var(--muted); font-weight: 500; }
+  .tbl td.num, .tbl th.num { font-variant-numeric: tabular-nums; text-align: right; }
+  .tblwrap { overflow-x: auto; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--chip); }
+  .pill.ok { color: var(--new); } .pill.blocked, .pill.error { color: var(--bad); } .pill.empty { color: var(--warn); }
+  .pill.off, .pill.never { color: var(--muted); }
+  .err { color: var(--muted); max-width: 420px; }
+  .note { color: var(--muted); margin: 0 0 12px; }
+  .cities { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cities a { text-decoration: none; background: var(--chip); border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px; font-size: 13px; }
+  .cities a:hover { border-color: var(--accent); color: var(--accent); }
+  .btn { font: inherit; cursor: pointer; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 7px 12px; font-weight: 600; }
+  @media (max-width: 640px) { h1 { font-size: 20px; } .count { margin-left: 0; width: 100%; } .toolbar { position: static; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span class="m"></span>BMW X5 M50d · F15 · <span id="years"></span></h1>
+      <div class="sub" id="sub"></div>
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Поиск: цвет, комплектация, город…">
+    <select id="country"><option value="">Все страны</option></select>
+    <select id="source"><option value="">Все площадки</option></select>
+    <select id="period">
+      <option value="all">За всё время</option>
+      <option value="run">Новые в последнем проходе</option>
+      <option value="1">За 24 часа</option>
+      <option value="7">За 7 дней</option>
+    </select>
+    <select id="sort">
+      <option value="new">Сначала новые</option>
+      <option value="price_asc">Цена ↑ (€)</option>
+      <option value="price_desc">Цена ↓ (€)</option>
+      <option value="km_asc">Пробег ↑</option>
+      <option value="year_desc">Год ↓</option>
+    </select>
+    <label><input type="checkbox" id="gone"> показывать пропавшие</label>
+    <label><input type="checkbox" id="drop"> только со сниженной ценой</label>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section>
+    <details id="fb">
+      <summary>Facebook Marketplace — быстрые ссылки по городам</summary>
+      <div class="inner">
+        <p class="note">Marketplace открывается только после входа в аккаунт и запрещает автоматический сбор, поэтому программа его не парсит.
+          Ссылки ниже открывают готовый поиск «<span id="fbq"></span>», отсортированный по свежести, — радиус можно расширить в фильтрах Facebook.</p>
+        <div class="cities" id="cities"></div>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <details id="srcbox">
+      <summary>Площадки и статус последней проверки</summary>
+      <div class="inner tblwrap">
+        <p class="note">«Блок» — сайт попросил проверку «я не робот»: запустите <b>run_visible.bat</b> и пройдите её в открывшемся окне — браузер запомнит, и дальше сайт обычно пускает.
+          «Пусто» — страница открылась, но объявлений на ней не нашлось: откройте ссылку, настройте поиск вручную и вставьте новую ссылку в <code>sources.json</code>.
+          По ссылке «скриншот» видно, что именно показал сайт.</p>
+        <table class="tbl"><thead><tr><th></th><th>Площадка</th><th>Статус</th><th class="num">Карточек</th><th class="num">Подходит</th><th>Проверено</th><th>Комментарий</th></tr></thead>
+        <tbody id="srcrows"></tbody></table>
+      </div>
+    </details>
+  </section>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+
+  let D;
+  try {
+    const raw = $('data').textContent.trim();
+    // в отчёте на компьютере данные вшиты в страницу; на постоянной ссылке они лежат рядом в data.json
+    if (raw && raw !== '__DA' + 'TA__') D = JSON.parse(raw);
+    else D = await fetch('report_data.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  } catch (e) {
+    document.querySelector('.toolbar').style.display = 'none';
+    document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+    $('years').textContent = '2016–2018';
+    $('grid').innerHTML = '<div class="empty" style="grid-column:1/-1;font-size:16px;line-height:1.6">' +
+      '<b>Это шаблон, а не отчёт.</b><br>Закройте эту страницу и дважды щёлкните <b>start.bat</b> в папке программы.<br>' +
+      'Через 15–25 минут отчёт с объявлениями откроется сам — файл <b>report.html</b> в той же папке.</div>';
+    return;
+  }
+  const SYM = {EUR:'€',PLN:'zł',CHF:'CHF',GBP:'£',SEK:'kr',NOK:'kr',DKK:'kr',CZK:'Kč',HUF:'Ft',RON:'lei',BGN:'лв',UAH:'грн',USD:'$',BAM:'KM'};
+  const CN = {EU:'Европа',DE:'Германия',AT:'Австрия',CH:'Швейцария',PL:'Польша',FR:'Франция',IT:'Италия',ES:'Испания',PT:'Португалия',NL:'Нидерланды',BE:'Бельгия',LU:'Люксембург',DK:'Дания',SE:'Швеция',NO:'Норвегия',FI:'Финляндия',CZ:'Чехия',SK:'Словакия',HU:'Венгрия',RO:'Румыния',BG:'Болгария',HR:'Хорватия',SI:'Словения',LT:'Литва',LV:'Латвия',EE:'Эстония',GR:'Греция',GB:'Великобритания',IE:'Ирландия',UA:'Украина',BA:'Босния и Герцеговина',RS:'Сербия'};
+  const flag = (cc) => (!cc || cc.length !== 2 || cc === 'EU') ? '🇪🇺' : String.fromCodePoint(...[...cc.toUpperCase()].map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
+  const nf = (n) => (n == null ? '' : Number(n).toLocaleString('ru-RU'));
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ago = (ts) => {
+    if (!ts) return '—';
+    const s = Date.now() / 1000 - ts;
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' мин назад';
+    if (s < 86400) return Math.round(s / 3600) + ' ч назад';
+    if (s < 86400 * 30) return Math.round(s / 86400) + ' дн назад';
+    return new Date(ts * 1000).toLocaleDateString('ru-RU');
+  };
+  const dt = (ts) => ts ? new Date(ts * 1000).toLocaleString('ru-RU', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '—';
+
+  $('years').textContent = D.year_from + '–' + D.year_to;
+  const R = D.rates || {per_eur: {}};
+  const rd = R.date ? new Date(R.date + 'T12:00:00').toLocaleDateString('ru-RU') : '';
+  const CC = (D.countries || []).map(c => flag(c)).join(' ');
+  $('sub').textContent = (CC ? 'Страны: ' + CC : 'Объявления по Европе') + ' · цены в € по курсу ' + (R.source || '') + (rd ? ' на ' + rd : '') +
+    (R.stale ? ' (курс не обновился)' : '') + ' · последний проход ' + dt(D.last_run_finished) +
+    (D.schedule ? ' · проверки каждый день в ' + D.schedule : (D.loop_minutes ? ' · автопроверка каждые ' + D.loop_minutes + ' мин' : '')) +
+    (D.next_run ? ' · следующая ' + dt(D.next_run) : '');
+
+  const runStart = D.last_run_started || 0;
+  const L = D.listings.map(x => ({...x, isNew: x.first_seen >= runStart && runStart > 0}));
+
+  // возможные дубли: одинаковый год + пробег (до 500 км) на разных сайтах
+  const dupKey = (x) => (x.year && x.km) ? x.year + ':' + Math.round(x.km / 500) : null;
+  const dupCount = {};
+  L.forEach(x => { const k = dupKey(x); if (k) dupCount[k] = (dupCount[k] || 0) + 1; });
+
+  const active = L.filter(x => x.active);
+  const okSrc = D.sources.filter(s => s.status === 'ok').length;
+  const enabledSrc = D.sources.filter(s => s.enabled).length;
+  const stats = [
+    ['', active.length, 'актуальных объявлений'],
+    ['new', L.filter(x => x.isNew).length, 'новых в последнем проходе'],
+    ['', active.filter(x => x.first_seen > Date.now() / 1000 - 86400).length, 'появилось за 24 ч'],
+    ['drop', active.filter(x => x.price_drop).length, 'со сниженной ценой'],
+    ['', okSrc + ' / ' + enabledSrc, 'площадок ответили'],
+  ];
+  $('stats').innerHTML = stats.map(([c, v, l]) => `<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
+
+  const countries = [...new Set(L.map(x => x.country))].sort((a, b) => (CN[a] || a).localeCompare(CN[b] || b, 'ru'));
+  $('country').insertAdjacentHTML('beforeend', countries.map(c => `<option value="${esc(c)}">${flag(c)} ${esc(CN[c] || c)}</option>`).join(''));
+  const srcNames = [...new Map(L.map(x => [x.source, x.source_name])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  $('source').insertAdjacentHTML('beforeend', srcNames.map(([id, n]) => `<option value="${esc(id)}">${esc(n)}</option>`).join(''));
+
+  function card(x) {
+    const sym = SYM[x.currency] || x.currency || '';
+    let price, orig = '';
+    if (x.price_eur != null) {
+      price = `${nf(x.price_eur)} €`;
+      if (x.price_drop && x.old_price_eur) price = `<s>${nf(x.old_price_eur)} €</s>` + price;
+      const r = R.per_eur[x.currency];
+      if (x.currency !== 'EUR') orig = `<div class="orig">${nf(x.price)} ${sym}${r ? ' · 1 € = ' + Number(r).toLocaleString('ru-RU', {maximumFractionDigits: 4}) + ' ' + sym : ''}</div>`;
+    } else {
+      price = x.price ? `${nf(x.price)} ${sym}` : 'цена не указана';
+    }
+    const eur = '';
+    const badges = [];
+    if (x.isNew) badges.push('<span class="badge new">НОВОЕ</span>');
+    if (x.price_drop) badges.push('<span class="badge drop">ЦЕНА ↓</span>');
+    if (!x.active) badges.push('<span class="badge gone">НЕ НАЙДЕНО В ПОСЛЕДНЕМ ПРОХОДЕ</span>');
+    const k = dupKey(x); if (k && dupCount[k] > 1) badges.push('<span class="badge dup">ВОЗМОЖНЫЙ ДУБЛЬ</span>');
+    const img = x.img ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(x.img)}" alt="" onerror="this.remove()">` : '';
+    return `<article class="card ${x.active ? '' : 'gone'}">
+      <a class="ph" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="noimg">нет фото</span>${img}<span class="badges">${badges.join('')}</span></a>
+      <div class="body">
+        <a class="title" href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.text)}">${esc(x.title)}</a>
+        <div class="price" title="${esc('В объявлении: ' + (x.price_text || '—'))}">${price}${eur}</div>${orig}
+        <div class="meta"><span><b>${x.year || 'год ?'}</b></span><span><b>${x.km ? nf(x.km) + ' км' : 'пробег ?'}</b></span><span>${flag(x.country)} ${esc(CN[x.country] || x.country)}</span></div>
+        <div class="foot"><span>${esc(x.source_name)}</span><span title="${dt(x.first_seen)}">найдено ${ago(x.first_seen)}</span></div>
+      </div></article>`;
+  }
+
+  const prefs = (() => { try { return JSON.parse(localStorage.getItem('x5prefs') || '{}'); } catch (e) { return {}; } })();
+  ['country', 'source', 'period', 'sort'].forEach(id => { if (prefs[id] != null) $(id).value = prefs[id]; });
+  ['gone', 'drop'].forEach(id => { if (prefs[id] != null) $(id).checked = prefs[id]; });
+
+  function render() {
+    const q = $('q').value.trim().toLowerCase();
+    const c = $('country').value, s = $('source').value, per = $('period').value, sort = $('sort').value;
+    const now = Date.now() / 1000;
+    let r = L.filter(x =>
+      ($('gone').checked || x.active) &&
+      (!$('drop').checked || x.price_drop) &&
+      (!c || x.country === c) && (!s || x.source === s) &&
+      (per === 'all' || (per === 'run' ? x.isNew : x.first_seen > now - Number(per) * 86400)) &&
+      (!q || (x.title + ' ' + x.text + ' ' + x.source_name).toLowerCase().includes(q)));
+    const big = Number.MAX_SAFE_INTEGER;
+    const cmp = {
+      new: (a, b) => b.first_seen - a.first_seen,
+      price_asc: (a, b) => (a.price_eur ?? big) - (b.price_eur ?? big),
+      price_desc: (a, b) => (b.price_eur ?? -1) - (a.price_eur ?? -1),
+      km_asc: (a, b) => (a.km ?? big) - (b.km ?? big),
+      year_desc: (a, b) => (b.year ?? 0) - (a.year ?? 0),
+    }[sort];
+    r.sort((a, b) => (a.active === b.active ? 0 : a.active ? -1 : 1) || cmp(a, b));
+    $('grid').innerHTML = r.length ? r.map(card).join('')
+      : `<div class="empty">${L.length ? 'Ничего не подходит под фильтры.' : 'Пока ничего не найдено. Запустите проверку — объявления появятся здесь.'}</div>`;
+    $('count').textContent = 'Показано: ' + r.length;
+    try { localStorage.setItem('x5prefs', JSON.stringify({country: c, source: s, period: per, sort, gone: $('gone').checked, drop: $('drop').checked})); } catch (e) {}
+  }
+  ['q', 'country', 'source', 'period', 'sort', 'gone', 'drop'].forEach(id => $(id).addEventListener('input', render));
+  render();
+
+  $('fbq').textContent = D.facebook.length ? decodeURIComponent((D.facebook[0].url.match(/query=([^&]+)/) || [,''])[1]) : '';
+  $('cities').innerHTML = D.facebook.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.city)}</a>`).join('');
+
+  const ST = {ok: 'OK', empty: 'Пусто', blocked: 'Блок', error: 'Ошибка', off: 'Выключена', never: 'Не проверялась'};
+  $('srcrows').innerHTML = D.sources.map(s => `<tr>
+      <td>${flag(s.country)}</td>
+      <td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></td>
+      <td><span class="pill ${esc(s.status)}">${ST[s.status] || esc(s.status)}</span></td>
+      <td class="num">${s.found ?? '—'}</td><td class="num">${s.matched ?? '—'}</td>
+      <td>${dt(s.last_run)}</td><td class="err">${esc(s.error || s.note || '')}${s.debug && location.protocol === 'file:' ? ` · <a href="${esc(s.debug)}" target="_blank">скриншот</a>` : ''}</td></tr>`).join('');
+  if (D.sources.some(s => s.status === 'blocked' || s.status === 'error' || s.status === 'empty')) $('srcbox').open = false;
+})();
+</script>
+</body>
+</html>
